@@ -1,0 +1,32 @@
+# Configuration for VerifAI test tool
+logins:
+  - username: "user1"
+    # password: "password1"  <-- Loaded from env var: USER_USER1_PASSWORD
+  - username: "user2"
+    # password: "password2"  <-- Loaded from env var: USER_USER2_PASSWORD
+  # Add more users as needed
+urls:
+  base: "https://test-parts.daf.com"
+  login: "https://test-parts-auth.daf.com/login"
+
+llm:
+  provider: gemini
+  model: gemini-2.0-flash
+
+prompt_template: |
+  You are a Playwright Python expert.
+  Goal: {step}
+  Credentials (if needed): {credentials}
+  
+  The user has provided a screenshot of the current page state.
+  Based on the visual context in the screenshot and the goal, generate the next Playwright action.
+  
+  Rules:
+  1. Return ONLY executable Python code.
+  2. No markdown blocks (```python ... ```).
+  3. No async/await.
+  4. Use `page.click('selector')`, `page.fill('selector', 'value')`, `page.goto('url')`.
+  5. If the step implies a check (e.g. "I should see"), use `assert page.is_visible('selector')`.
+  
+  Example output:
+  page.fill('input[name="username"]', 'user1')

@@ -1,0 +1,8 @@
+pytest
+playwright
+flask
+openai
+pyyaml
+python-dotenv
+google-generativeai
+Pillow
