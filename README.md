@@ -24,7 +24,7 @@ VerifAI interprets natural-language Gherkin steps and uses an LLM (such as Gemin
 
 1. **Clone the repository** (if you haven't already):
    ```bash
-   git clone <repository_url>
+   git clone https://github.com/Bluicie/VerifAI
    cd VerifAI
    ```
 
